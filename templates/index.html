@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de tareas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 40px;
+        }
+
+        h1 {
+            color: #1e3a5f;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            width: 65%;
+        }
+
+        button {
+            padding: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+
+        a {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Gestión de tareas</h1>
+
+    <form action="/agregar" method="POST">
+        <input type="text" name="nombre"
+               placeholder="Escribe una nueva tarea" required>
+
+        <button type="submit">Agregar</button>
+    </form>
+
+    <h2>Mis tareas</h2>
+
+    <ul>
+        {% for tarea in tareas %}
+            <li>
+                {{ tarea.nombre }} -
+                <strong>{{ tarea.estado }}</strong>
+
+                <a href="/completar/{{ tarea.id }}">Completar</a>
+
+                <a href="/eliminar/{{ tarea.id }}">Eliminar</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
